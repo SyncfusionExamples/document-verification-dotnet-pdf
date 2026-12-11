@@ -18,7 +18,7 @@ public class TextExtractionService
             for (int i = 0; i < Math.Min(MaxPages, pageCount); i++)
             {
                 text.AppendLine($"--- Page {i + 1} ---");
-                text.AppendLine(document.Pages[i].ExtractText());
+                text.AppendLine(document.Pages[i].ExtractText(true));
                 text.AppendLine();
             }
 

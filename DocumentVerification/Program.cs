@@ -21,6 +21,9 @@ builder.Services.AddSingleton<OcrService>();
 
 var app = builder.Build();
 
+// Serve the app under /document-verification-dotnet-pdf (matches <base href> in _Layout.cshtml)
+app.UsePathBase("/document-verification-dotnet-pdf");
+
 app.UseStaticFiles();
 app.MapRazorPages();
 

@@ -5,6 +5,7 @@
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
+      "launchUrl": "document-verification-dotnet-pdf",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

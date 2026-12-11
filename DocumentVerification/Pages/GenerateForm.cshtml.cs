@@ -13,29 +13,18 @@ public class GenerateFormModel : PageModel
         _service = service;
     }
 
-    public static readonly string[] Genders = ["Male", "Female", "Unspecified"];
-    public static readonly string[] Places = ["Karnataka", "Tamil Nadu", "Kerala", "Maharashtra", "Delhi"];
-
-    // Pre-filled sample values; a posted form replaces them.
-    [BindProperty]
-    public ApplicationFormModel Form { get; set; } = new()
-    {
-        Name = "Priya Sharma",
-        Email = "priya.sharma@example.com",
-        Gender = "Female",
-        DateOfBirth = new DateTime(1994, 3, 12),
-        ComingFrom = "Karnataka",
-        Newsletter = true
-    };
+    // Starts with the default values; a posted form replaces them.
+    [BindProperty] public ApplicationFormModel Form { get; set; } = new();
 
     public IActionResult OnPost()
     {
-        // The values are limited to the options the template offers.
-        if (!Genders.Contains(Form.Gender) || !Places.Contains(Form.ComingFrom))
+        // Gender and city must be one of the options offered on the page.
+        if (!ApplicationFormModel.Genders.Contains(Form.Gender) || !ApplicationFormModel.Cities.Contains(Form.ComingFrom))
         {
             return BadRequest();
         }
 
-        return File(_service.Generate(Form), "application/pdf", "ApplicationForm.pdf");
+        byte[] bytes = _service.Generate(Form);
+        return File(bytes, "application/pdf", "ApplicationForm.pdf");
     }
 }

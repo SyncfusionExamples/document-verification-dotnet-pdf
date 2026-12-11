@@ -9,7 +9,7 @@ A small ASP.NET Core Razor Pages sample (.NET 10) that shows how the Syncfusion 
 | Text Extraction | Reads the text layer of the first 5 pages of a PDF | `PdfLoadedDocument`, `PdfLoadedPage.ExtractText()` |
 | Form Data | Reads AcroForm and XFA field values and returns JSON | `PdfLoadedXfaDocument`, `PdfLoadedDocument.Form` |
 | Signature Validation | Checks integrity, trust chain, OCSP/CRL and changes after signing | `PdfLoadedSignatureField.ValidateSignature` |
-| Generate Form | Fills an AcroForm PDF template (`Data/Application-Form.pdf`) and downloads it | `PdfLoadedDocument`, `PdfLoadedForm` |
+| Generate Form | Builds a blank, fillable AcroForm from scratch with default values and downloads it (the fields stay editable) | `PdfDocument`, `PdfTextBoxField`, `PdfRadioButtonListField`, `PdfComboBoxField`, `PdfCheckBoxField` |
 | OCR | Reads text from scanned PDFs and JPG/PNG/TIFF images (English) | `OCRProcessor` |
 
 Every page works without choosing a file: it uses a default file from `DocumentVerification/wwwroot/Data`.
@@ -76,7 +76,7 @@ Signature validation trusts every `.cer` / `.crt` file in `DocumentVerification/
 - `DocumentVerification/Services/TextExtractionService.cs`: text of the first 5 pages
 - `DocumentVerification/Services/FormDataService.cs`: XFA first, then AcroForm, JSON output
 - `DocumentVerification/Services/SignatureValidationService.cs`: loads trusted roots, builds the report
-- `DocumentVerification/Services/FormGenerationService.cs`: fills the AcroForm template
+- `DocumentVerification/Services/FormGenerationService.cs`: builds the fillable AcroForm from scratch
 - `DocumentVerification/Services/OcrService.cs`: OCR for PDFs and images
 - `DocumentVerification/Pages/`: one Razor Page per task
 - `tools/DefaultFilesGenerator/Program.cs`: creates the default files

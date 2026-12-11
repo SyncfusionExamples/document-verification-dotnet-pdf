@@ -11,22 +11,19 @@ public class OcrService
     public string Run(Stream input, string fileName)
     {
         using OCRProcessor processor = new OCRProcessor();
-        processor.Settings.Language = Languages.English;
-
-        // The NuGet package copies the English tessdata to <app folder>/runtimes/tessdata.
-        string tessData = Path.Combine(AppContext.BaseDirectory, "runtimes", "tessdata");
+        processor.Settings.Language = Languages.English;       
 
         OCRLayoutResult layout;
         if (ImageExtensions.Contains(Path.GetExtension(fileName).ToLowerInvariant()))
         {
-            processor.PerformOCR(input, tessData, out layout);
+            processor.PerformOCR(input, processor.TessDataPath, out layout);
         }
         else
         {
             PdfLoadedDocument document = new PdfLoadedDocument(input);
             try
             {
-                processor.PerformOCR(document, tessData, out layout);
+                processor.PerformOCR(document, processor.TessDataPath, out layout);
             }
             finally
             {

@@ -1,0 +1,40 @@
+@page
+@model DocumentVerification.Pages.GenerateFormModel
+@using DocumentVerification.Services
+@{ ViewData["Title"] = "Generate Form"; }
+
+<h2>Generate Form</h2>
+<p class="desc">Create a fillable application form PDF. The details below are written into the form fields. Click Download to get the form and edit the fields in any PDF viewer.</p>
+<form method="post" class="card">
+    <div class="fgrid">
+        <div><label for="Name">Name</label><input type="text" id="Name" name="Form.Name" value="@Model.Form.Name" required /></div>
+        <div><label for="Email">Email</label><input type="text" id="Email" name="Form.Email" value="@Model.Form.Email" required /></div>
+        <div>
+            <label for="Gender">Gender</label>
+            <select id="Gender" name="Form.Gender">
+                @foreach (var gender in ApplicationFormModel.Genders)
+                {
+                    <option value="@gender" selected="@(gender == Model.Form.Gender)">@gender</option>
+                }
+            </select>
+        </div>
+        <div><label for="DateOfBirth">Date of birth</label><input type="date" id="DateOfBirth" name="Form.DateOfBirth" value="@Model.Form.DateOfBirth.ToString("yyyy-MM-dd")" required /></div>
+        <div>
+            <label for="ComingFrom">Coming from</label>
+            <select id="ComingFrom" name="Form.ComingFrom">
+                @foreach (var city in ApplicationFormModel.Cities)
+                {
+                    <option value="@city" selected="@(city == Model.Form.ComingFrom)">@city</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="Newsletter">Newsletter</label>
+            <select id="Newsletter" name="Form.Newsletter">
+                <option value="true" selected="@Model.Form.Newsletter">Yes, send me the newsletter</option>
+                <option value="false" selected="@(!Model.Form.Newsletter)">No</option>
+            </select>
+        </div>
+    </div>
+    <div class="row" style="margin-top:20px"><button type="submit" class="btn primary">Download Application Form</button></div>
+</form>

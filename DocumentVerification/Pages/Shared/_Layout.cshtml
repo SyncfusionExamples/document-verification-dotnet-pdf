@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/document-verification-dotnet-pdf/" />
+    <title>@ViewData["Title"] - Document Verification</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="app">
+    <nav>
+        <div class="logo">Document Verification</div>
+        @{
+            var current = ViewContext.RouteData.Values["page"]?.ToString();
+        }
+        <a asp-page="/TextExtraction" class="@(current == "/TextExtraction" ? "active" : "")">Text Extraction</a>
+        <a asp-page="/FormData" class="@(current == "/FormData" ? "active" : "")">Form Data</a>
+        <a asp-page="/SignatureValidation" class="@(current == "/SignatureValidation" ? "active" : "")">Signature Validation</a>
+        <a asp-page="/GenerateForm" class="@(current == "/GenerateForm" ? "active" : "")">Generate Form</a>
+        <a asp-page="/Ocr" class="@(current == "/Ocr" ? "active" : "")">OCR</a>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+</div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ This sample is an ASP.NET Core Razor Pages application (.NET 10) that shows how 
 | Form Data | Reads AcroForm and XFA field values and returns them as JSON | `PdfLoadedXfaDocument`, `PdfLoadedDocument.Form` |
 | Signature Validation | Checks signature integrity, trust chain, OCSP and CRL status, and changes made after signing | `PdfLoadedSignatureField.ValidateSignature` |
 | Generate Form | Builds a fillable AcroForm from scratch with default values and downloads it. The fields stay editable. | `PdfDocument`, `PdfTextBoxField`, `PdfRadioButtonListField`, `PdfComboBoxField`, `PdfCheckBoxField` |
-| OCR | Reads text from scanned PDFs and JPG, PNG, and TIFF images (English) | `OCRProcessor` |
+| OCR | Reads text from scanned PDFs and JPG, PNG, and TIFF images | `OCRProcessor` |
 
 Every page works without choosing a file. It uses a default file from `DocumentVerification/wwwroot/Data`, which contains synthetic data only. To see the XFA path on the Form Data page, upload `Form-Data-XFA.pdf` from the same folder.
 

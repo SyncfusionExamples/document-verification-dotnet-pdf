@@ -1,82 +1,78 @@
-# Document Verification
+# Document Verification using the Syncfusion .NET PDF Library
 
-A small ASP.NET Core Razor Pages sample (.NET 10) that shows how the Syncfusion .NET PDF Library handles five server-side tasks of a document verification portal. Each task has one page and one small service class that you can copy into your own project.
+This sample is an ASP.NET Core Razor Pages application (.NET 10) that shows how the [Syncfusion .NET PDF Library](https://www.syncfusion.com/document-sdk/net-pdf-library) handles five server-side tasks in a document verification portal. Each task has one page and one small service class that you can copy into your own project.
 
-## What the sample shows
+## Features
 
 | Page | What it does | Main Syncfusion classes |
 |---|---|---|
 | Text Extraction | Reads the text layer of the first 5 pages of a PDF | `PdfLoadedDocument`, `PdfLoadedPage.ExtractText()` |
-| Form Data | Reads AcroForm and XFA field values and returns JSON | `PdfLoadedXfaDocument`, `PdfLoadedDocument.Form` |
-| Signature Validation | Checks integrity, trust chain, OCSP/CRL and changes after signing | `PdfLoadedSignatureField.ValidateSignature` |
-| Generate Form | Builds a blank, fillable AcroForm from scratch with default values and downloads it (the fields stay editable) | `PdfDocument`, `PdfTextBoxField`, `PdfRadioButtonListField`, `PdfComboBoxField`, `PdfCheckBoxField` |
-| OCR | Reads text from scanned PDFs and JPG/PNG/TIFF images (English) | `OCRProcessor` |
+| Form Data | Reads AcroForm and XFA field values and returns them as JSON | `PdfLoadedXfaDocument`, `PdfLoadedDocument.Form` |
+| Signature Validation | Checks signature integrity, trust chain, OCSP and CRL status, and changes made after signing | `PdfLoadedSignatureField.ValidateSignature` |
+| Generate Form | Builds a fillable AcroForm from scratch with default values and downloads it. The fields stay editable. | `PdfDocument`, `PdfTextBoxField`, `PdfRadioButtonListField`, `PdfComboBoxField`, `PdfCheckBoxField` |
+| OCR | Reads text from scanned PDFs and JPG, PNG, and TIFF images (English) | `OCRProcessor` |
 
-Every page works without choosing a file: it uses a default file from `DocumentVerification/wwwroot/Data`.
+Every page works without choosing a file. It uses a default file from `DocumentVerification/wwwroot/Data`, which contains synthetic data only. To see the XFA path on the Form Data page, upload `Form-Data-XFA.pdf` from the same folder.
 
-## Prerequisites
+## Requirements
 
-- .NET 10 SDK
-- A Syncfusion license key (community or commercial). Without a key the library adds a trial message to the PDFs it creates, and it shows up in extracted text and OCR results.
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Visual Studio 2022 or later, or Visual Studio Code
+- A Syncfusion license key. See [License](#license).
 
-Packages (same version for both): `Syncfusion.Pdf.Net.Core` and `Syncfusion.PDF.OCR.Net.Core` 35.2.17.
+The project uses these NuGet packages:
 
-## Run
+- `Syncfusion.Pdf.Net.Core`
+- `Syncfusion.PDF.OCR.Net.Core`
 
-Set the license key with an environment variable (it overrides `appsettings.json`). Never commit a key.
+## How to run the sample
 
-```
-set SyncfusionLicenseKey=<your key>
-dotnet run --project DocumentVerification
-```
+1. Clone this repository and open a terminal in the repository folder.
+2. Set your Syncfusion license key as an environment variable. It overrides the value in `appsettings.json`.
 
-The app listens on `http://document-verification-dotnet-pdf` (port 80, set in `Properties/launchSettings.json`). Run `add-hosts-entry.cmd` once (it asks for administrator rights) so the name resolves. Or add this line to `C:\Windows\System32\drivers\etc\hosts` yourself, then open the URL.
+   ```powershell
+   $env:SyncfusionLicenseKey = "<your license key>"
+   ```
 
-```
-127.0.0.1  document-verification-dotnet-pdf
-```
+   You can also set the `SyncfusionLicenseKey` value in `DocumentVerification/appsettings.json` on your own machine. Don't commit the key.
 
-You can also put the key in `DocumentVerification/appsettings.json` (`"SyncfusionLicenseKey"`) on your own machine, but do not commit it.
+3. Run the application.
 
-## Default files
+   ```powershell
+   dotnet run --project DocumentVerification
+   ```
 
-The files in `DocumentVerification/wwwroot/Data` and `wwwroot/TrustedRoots/Demo-Root.cer` are created by a console app. They contain only synthetic data.
+4. Open the application at `http://localhost:5000/document-verification-dotnet-pdf/`. The app is served under the `/document-verification-dotnet-pdf` base path.
 
-```
-set SyncfusionLicenseKey=<your key>
-dotnet run --project tools/DefaultFilesGenerator
-```
+## Trusted root certificates
 
-Run it with a valid license key, otherwise the files contain the trial message. The generator signs `Signed-Document.pdf` with a new demo certificate every time and writes only the public certificate (`Demo-Root.cer`). The private key stays in memory and is never saved. Do not commit a PFX or private key.
+Signature validation trusts every `.cer` and `.crt` file in `DocumentVerification/wwwroot/TrustedRoots`. The folder includes `Demo-Root.cer`, the public certificate that matches the signed sample document. To validate signatures issued by another certificate authority, add its root certificate to this folder and restart the app.
 
-`Form-Data-XFA.pdf` is an extra sample: upload it on the Form Data page to see the XFA path.
+Signature validation checks revocation online. Allow outbound access to the OCSP and CRL URLs of the issuing authority. If the app can't reach them, the OCSP status shows as unknown.
 
-The generator uses `Syncfusion.PdfToImageConverter.Net.Core` (not `Syncfusion.PdfToImageConverter.Net`), because the `.Net` package clashes with `Syncfusion.Pdf.Net.Core` (duplicate `Syncfusion.Drawing` types).
+## Project structure
 
-## Indian Certifying Authority roots
+- `DocumentVerification/Program.cs`: license key registration, base path, 25 MB upload limit, and service registration
+- `DocumentVerification/Services/TextExtractionService.cs`: extracts text from the first 5 pages
+- `DocumentVerification/Services/FormDataService.cs`: reads XFA fields first, then AcroForm fields, and returns JSON
+- `DocumentVerification/Services/SignatureValidationService.cs`: loads the trusted roots and builds the validation report
+- `DocumentVerification/Services/FormGenerationService.cs`: builds the fillable AcroForm
+- `DocumentVerification/Services/OcrService.cs`: runs OCR on PDFs and images
+- `DocumentVerification/Pages/`: one Razor Page for each task
 
-Signature validation trusts every `.cer` / `.crt` file in `DocumentVerification/wwwroot/TrustedRoots`. To show signatures from Indian CAs as trusted, download the CCA India root certificates from the CCA India website and copy them into this folder, then restart the app.
+## Resources
 
-## Deploy to IIS
+- [Syncfusion .NET PDF Library](https://www.syncfusion.com/document-sdk/net-pdf-library)
+- [.NET PDF Library documentation](https://help.syncfusion.com/document-processing/pdf/pdf-library/net/overview)
+- [Syncfusion Document SDK](https://help.syncfusion.com/document-processing/introduction)
 
-1. Install the .NET 10 Hosting Bundle on the server.
-2. Publish: `dotnet publish DocumentVerification -c Release -r win-x64`
-3. Create the site and set the application pool to **No Managed Code**.
-4. Make sure the publish output contains the OCR (Tesseract) files: `libSyncfusionTesseract.dll`, `runtimes/win-x64/native` and `runtimes/tessdata/eng.traineddata`. The app pool identity needs read access to them.
-5. Set the `SyncfusionLicenseKey` environment variable for the site.
+## Support and feedback
 
-## Load balancer and revocation checks
+- For help, [create a support ticket](https://support.syncfusion.com/support/tickets/create) or ask in the [Syncfusion forums](https://www.syncfusion.com/forums).
+- To request a feature, use the [feedback portal](https://www.syncfusion.com/feedback).
 
-- The sample keeps no state, so no sticky sessions are needed. Every node needs the same `TrustedRoots` folder.
-- Revocation is checked online. Allow outbound access (or a proxy) to the OCSP/CRL URLs of the CAs. If they cannot be reached, the OCSP status shows as unknown or none.
+## License
 
-## Main code locations
+This sample uses Syncfusion libraries, which require a valid license key. A license is available through a paid plan or the free [Community License](https://www.syncfusion.com/products/communitylicense) for qualifying individuals and small businesses. Without a key, the library adds a trial message to the PDFs it creates, and the message also appears in extracted text and OCR results. See [licensing](https://help.syncfusion.com/common/essential-studio/licensing/overview) for how to generate and register a key.
 
-- `DocumentVerification/Program.cs`: license key, 25 MB upload limit, service registration
-- `DocumentVerification/Services/TextExtractionService.cs`: text of the first 5 pages
-- `DocumentVerification/Services/FormDataService.cs`: XFA first, then AcroForm, JSON output
-- `DocumentVerification/Services/SignatureValidationService.cs`: loads trusted roots, builds the report
-- `DocumentVerification/Services/FormGenerationService.cs`: builds the fillable AcroForm from scratch
-- `DocumentVerification/Services/OcrService.cs`: OCR for PDFs and images
-- `DocumentVerification/Pages/`: one Razor Page per task
-- `tools/DefaultFilesGenerator/Program.cs`: creates the default files
+Syncfusion is a commercial product. A [Syncfusion Software License Agreement](https://www.syncfusion.com/content/downloads/syncfusion_license.pdf) applies to its use.

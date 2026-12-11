@@ -1,0 +1,19 @@
+@page
+@model DocumentVerification.Pages.TextExtractionModel
+@{ ViewData["Title"] = "Text Extraction"; }
+
+<h2>Text Extraction</h2>
+<p class="desc">Extract the text from a PDF document. The text from the first 5 pages is shown below. If you don't choose a file, the default PDF is used.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="row">
+        <div class="file">
+            <input type="file" name="file" accept=".pdf" />
+            <span class="name">Default: Text-Extraction.pdf</span>
+        </div>
+        <button type="submit" class="btn primary">Extract Text</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-download-for="result" onclick="downloadText('result', 'ExtractedText.txt')">⬇ Download</button>
+    </div>
+    <label class="f" for="result">Extracted text</label>
+    <textarea id="result" class="out" readonly>@Model.Result</textarea>
+</form>

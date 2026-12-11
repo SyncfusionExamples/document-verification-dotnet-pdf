@@ -1,0 +1,19 @@
+@page
+@model DocumentVerification.Pages.SignatureValidationModel
+@{ ViewData["Title"] = "Signature Validation"; }
+
+<h2>Signature Validation</h2>
+<p class="desc">Validate the digital signatures in a PDF document. Each signature is checked for integrity, trust chain (including certificates issued by Indian Certifying Authorities), revocation status (OCSP/CRL) and changes made after signing. If you don't choose a file, the default signed PDF is used.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="row">
+        <div class="file">
+            <input type="file" name="file" accept=".pdf" />
+            <span class="name">Default: Signed-Document.pdf</span>
+        </div>
+        <button type="submit" class="btn primary">Validate Signatures</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-download-for="result" onclick="downloadText('result', 'SignatureValidationReport.txt')">⬇ Download Report</button>
+    </div>
+    <label class="f" for="result">Validation report</label>
+    <textarea id="result" class="out" readonly>@Model.Result</textarea>
+</form>

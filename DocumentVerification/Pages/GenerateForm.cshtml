@@ -1,0 +1,39 @@
+@page
+@model DocumentVerification.Pages.GenerateFormModel
+@{ ViewData["Title"] = "Generate Form"; }
+
+<h2>Generate Form</h2>
+<p class="desc">Fill the registration form (an AcroForm PDF template) with the details below. Click <b>Generate PDF</b> to fill the form and download it. Sample values are filled in by default.</p>
+<form method="post" class="card">
+    <div class="fgrid">
+        <div><label for="Name">Name</label><input type="text" id="Name" name="Form.Name" value="@Model.Form.Name" required /></div>
+        <div><label for="Email">Email</label><input type="text" id="Email" name="Form.Email" value="@Model.Form.Email" required /></div>
+        <div>
+            <label for="Gender">Gender</label>
+            <select id="Gender" name="Form.Gender">
+                @foreach (var gender in GenerateFormModel.Genders)
+                {
+                    <option value="@gender" selected="@(gender == Model.Form.Gender)">@gender</option>
+                }
+            </select>
+        </div>
+        <div><label for="DateOfBirth">Date of birth</label><input type="date" id="DateOfBirth" name="Form.DateOfBirth" value="@Model.Form.DateOfBirth.ToString("yyyy-MM-dd")" required /></div>
+        <div>
+            <label for="ComingFrom">Coming from</label>
+            <select id="ComingFrom" name="Form.ComingFrom">
+                @foreach (var place in GenerateFormModel.Places)
+                {
+                    <option value="@place" selected="@(place == Model.Form.ComingFrom)">@place</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="Newsletter">Newsletter</label>
+            <select id="Newsletter" name="Form.Newsletter">
+                <option value="true" selected="@Model.Form.Newsletter">Yes, send me the newsletter</option>
+                <option value="false" selected="@(!Model.Form.Newsletter)">No</option>
+            </select>
+        </div>
+    </div>
+    <div class="row" style="margin-top:20px"><button type="submit" class="btn primary">Generate PDF</button></div>
+</form>

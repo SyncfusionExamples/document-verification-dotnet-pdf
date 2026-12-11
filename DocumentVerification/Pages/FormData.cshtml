@@ -1,0 +1,19 @@
+@page
+@model DocumentVerification.Pages.FormDataModel
+@{ ViewData["Title"] = "Form Data"; }
+
+<h2>Form Data</h2>
+<p class="desc">Read the field values from a PDF form. Both AcroForm and XFA forms are supported. The values are shown below as JSON. If you don't choose a file, the default PDF form is used.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="row">
+        <div class="file">
+            <input type="file" name="file" accept=".pdf" />
+            <span class="name">Default: Form-Data.pdf</span>
+        </div>
+        <button type="submit" class="btn primary">Read Form Data</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-download-for="result" onclick="downloadText('result', 'FormData.json', 'application/json')">⬇ Download JSON</button>
+    </div>
+    <label class="f" for="result">Form field values</label>
+    <textarea id="result" class="out" readonly>@Model.Result</textarea>
+</form>

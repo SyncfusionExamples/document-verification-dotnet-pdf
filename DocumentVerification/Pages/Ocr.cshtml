@@ -1,0 +1,19 @@
+@page
+@model DocumentVerification.Pages.OcrModel
+@{ ViewData["Title"] = "OCR"; }
+
+<h2>OCR</h2>
+<p class="desc">Extract text from a scanned PDF or an image (JPG, PNG, TIFF), such as an identity document or a scanned certificate. The recognition language is English. If you don't choose a file, the default scanned PDF is used.</p>
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="row">
+        <div class="file">
+            <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" />
+            <span class="name">Default: Scanned-Document.pdf</span>
+        </div>
+        <button type="submit" class="btn primary">Run OCR</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-download-for="result" onclick="downloadText('result', 'OcrResult.txt')">⬇ Download</button>
+    </div>
+    <label class="f" for="result">OCR result</label>
+    <textarea id="result" class="out" readonly>@Model.Result</textarea>
+</form>
